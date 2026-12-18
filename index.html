@@ -13,7 +13,7 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 900: '#1e3a8a' },
+                        brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
                         dark: { 800: '#1e293b', 900: '#0f172a' }
                     }
                 }
@@ -34,7 +34,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         body { font-family: 'Inter', sans-serif; }
         
         /* Custom Scrollbar */
@@ -62,7 +62,7 @@
 <body class="bg-gray-50 text-gray-800 dark:bg-dark-900 dark:text-gray-200 transition-colors duration-200">
 
     <!-- LOGIN SCREEN -->
-    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-100 dark:bg-dark-900 transition-colors duration-200">
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-100 dark:bg-dark-900 transition-colors duration-200 p-4">
         <div class="bg-white dark:bg-dark-800 p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-100 dark:border-gray-700 relative overflow-hidden">
             
             <!-- Logo Marca de Agua (De fondo) -->
@@ -70,7 +70,7 @@
 
             <div class="text-center mb-8 relative z-10">
                 <!-- Logo Principal -->
-                <img src="https://i.imgur.com/6yqwpYs.png" alt="Logo Edificio Chang" class="h-28 mx-auto mb-4 object-contain drop-shadow-md">
+                <img src="https://i.imgur.com/6yqwpYs.png" alt="Logo Edificio Chang" onerror="this.src='https://placehold.co/120x120/1e3a8a/ffffff?text=CHANG'" class="h-28 mx-auto mb-4 object-contain drop-shadow-md">
                 
                 <h1 class="text-xl font-bold text-gray-900 dark:text-white">Sistema de Administración</h1>
                 <p class="text-2xl font-black text-brand-600 mt-1 uppercase tracking-wide">Edificio Chang</p>
@@ -82,7 +82,7 @@
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <i class="fa-solid fa-user text-gray-400"></i>
                         </div>
-                        <input type="text" id="login-user" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white" placeholder="admin" value="admin">
+                        <input type="text" id="login-user" class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white" placeholder="admin" value="admin">
                     </div>
                 </div>
                 <div>
@@ -91,7 +91,7 @@
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <i class="fa-solid fa-lock text-gray-400"></i>
                         </div>
-                        <input type="password" id="login-pass" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white" placeholder="admin" value="admin">
+                        <input type="password" id="login-pass" class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white" placeholder="••••••••">
                     </div>
                 </div>
                 <button type="submit" class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-colors">
@@ -114,8 +114,8 @@
         <aside class="w-64 bg-white dark:bg-dark-800 border-r border-gray-200 dark:border-gray-700 flex flex-col transition-colors duration-200 hidden md:flex z-20 absolute md:relative h-full" id="sidebar">
             <div class="h-16 flex items-center px-6 border-b border-gray-200 dark:border-gray-700">
                 <i class="fa-solid fa-building text-brand-600 text-xl mr-3"></i>
-                <span class="text-sm font-bold text-gray-900 dark:text-white tracking-tight" id="sidebar-building-name">EDIFICIO RESIDENCIAL CHANG</span>
-                <button id="close-sidebar" class="md:hidden ml-auto text-gray-500"><i class="fa-solid fa-times"></i></button>
+                <span class="text-sm font-bold text-gray-900 dark:text-white tracking-tight truncate" id="sidebar-building-name">EDIFICIO RESIDENCIAL CHANG</span>
+                <button id="close-sidebar" class="md:hidden ml-auto text-gray-500 p-1"><i class="fa-solid fa-times"></i></button>
             </div>
             <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
                 <a href="#" data-target="dashboard" class="nav-link flex items-center px-3 py-2.5 text-sm font-medium rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-900 dark:text-brand-100 group">
@@ -152,7 +152,7 @@
             <!-- TOP HEADER -->
             <header class="h-16 bg-white dark:bg-dark-800 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-4 sm:px-6 z-10 transition-colors duration-200">
                 <div class="flex items-center">
-                    <button id="open-sidebar" class="md:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mr-4">
+                    <button id="open-sidebar" class="md:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mr-4 p-1">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                     <!-- Indicador de Sincronización en la Nube -->
@@ -161,8 +161,8 @@
                         <span id="cloud-sync-text" class="text-xs font-semibold text-gray-500 dark:text-gray-400">Modo Local</span>
                     </div>
                 </div>
-                <div class="flex items-center space-x-4">
-                    <button onclick="forceCloudSync()" class="p-2 rounded-full text-brand-500 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-colors" title="Forzar Sincronización">
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <button onclick="forceCloudSync()" class="p-2 rounded-full text-brand-500 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-colors" title="Forzar Sincronización desde la Nube">
                         <i class="fa-solid fa-rotate"></i>
                     </button>
                     <button id="theme-toggle" class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 transition-colors">
@@ -259,7 +259,7 @@
                         <div class="lg:col-span-2 bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
                             <div class="flex justify-between items-center mb-4">
                                 <h3 class="text-lg font-bold text-gray-900 dark:text-white">Estado del Edificio</h3>
-                                <div class="flex gap-3 text-xs font-medium">
+                                <div class="flex flex-wrap gap-3 text-xs font-medium">
                                     <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-green-500 mr-1"></span> Ocupado</span>
                                     <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-gray-200 dark:bg-gray-600 mr-1"></span> Libre</span>
                                     <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-red-500 mr-1"></span> Deuda</span>
@@ -309,7 +309,7 @@
                 <div id="view-rooms" class="view-section">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Gestión de Cuartos</h2>
-                        <button onclick="openModal('room-modal')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-medium transition-colors">
+                        <button onclick="openNewRoomModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-medium transition-colors">
                             <i class="fa-solid fa-plus mr-1"></i> Nuevo Cuarto
                         </button>
                     </div>
@@ -338,7 +338,7 @@
                 <div id="view-tenants" class="view-section">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Directorio de Inquilinos</h2>
-                        <button onclick="openModal('tenant-modal')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-medium transition-colors">
+                        <button onclick="openNewTenantModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-medium transition-colors">
                             <i class="fa-solid fa-user-plus mr-1"></i> Nuevo Inquilino
                         </button>
                     </div>
@@ -364,9 +364,12 @@
 
                 <!-- CONTRACTS VIEW -->
                 <div id="view-contracts" class="view-section">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Contratos</h2>
-                        <button onclick="openModal('contract-modal')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-medium transition-colors">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Contratos de Arrendamiento</h2>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Protegidos con Cláusula Resolutoria Expresa (Art. 1430° C.C.), Allanamiento a Futuro (Ley N° 30201) y control de ocupantes.</p>
+                        </div>
+                        <button onclick="openNewContractModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-medium transition-colors">
                             <i class="fa-solid fa-file-signature mr-1"></i> Generar Contrato
                         </button>
                     </div>
@@ -377,10 +380,10 @@
                                     <tr>
                                         <th class="px-6 py-3">ID</th>
                                         <th class="px-6 py-3">Inquilino</th>
-                                        <th class="px-6 py-3">Cuarto</th>
-                                        <th class="px-6 py-3">Vigencia</th>
+                                        <th class="px-6 py-3">Cuarto / Ocupantes</th>
+                                        <th class="px-6 py-3">Vigencia / Firma</th>
                                         <th class="px-6 py-3">Garantía</th>
-                                        <th class="px-6 py-3 text-right">PDF / WSP</th>
+                                        <th class="px-6 py-3 text-right">Acciones / PDF</th>
                                     </tr>
                                 </thead>
                                 <tbody id="contracts-table-body" class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -509,40 +512,63 @@
                     <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Configuración del Sistema</h2>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 border-b pb-2 border-gray-100 dark:border-gray-700">Sincronización en la Nube (Google Sheets)</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Para guardar tu base de datos directamente en Google Sheets y poder abrir tu sistema desde cualquier celular o PC sin perder datos.</p>
-                            
-                            <div class="space-y-4">
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Conexión a la Nube (Fija)</label>
-                                    <div class="w-full px-3 py-2 border border-green-300 bg-green-50 rounded-lg text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-400 text-sm flex items-center">
-                                        <i class="fa-solid fa-link mr-2"></i> Sistema enlazado a Google Sheets exitosamente.
+                        <div class="space-y-6">
+                            <div class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 border-b pb-2 border-gray-100 dark:border-gray-700">Sincronización en la Nube (Google Sheets)</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Para guardar tu base de datos directamente en Google Sheets y poder abrir tu sistema desde cualquier celular o PC sin perder datos.</p>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Conexión a la Nube (Fija)</label>
+                                        <div class="w-full px-3 py-2 border border-green-300 bg-green-50 rounded-lg text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-400 text-sm flex items-center">
+                                            <i class="fa-solid fa-link mr-2"></i> Sistema enlazado a Google Sheets exitosamente.
+                                        </div>
+                                        <input type="hidden" id="set-google-url" value="https://script.google.com/macros/s/AKfycbxryP8QjcxIRzLVt_66A00T8RYThLbf4A6uyrkZWaM302wCpcOPkeOVixCFTqpOd1aqCA/exec">
                                     </div>
-                                    <input type="hidden" id="set-google-url" value="https://script.google.com/macros/s/AKfycbxryP8QjcxIRzLVt_66A00T8RYThLbf4A6uyrkZWaM302wCpcOPkeOVixCFTqpOd1aqCA/exec">
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <button type="button" onclick="forceCloudSync()" class="w-full bg-blue-600 text-white py-2 rounded-lg shadow-sm hover:bg-blue-700 transition-colors text-sm font-medium">
+                                            <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Bajar de Nube
+                                        </button>
+                                        <button type="button" onclick="forceCloudUpload()" class="w-full bg-green-600 text-white py-2 rounded-lg shadow-sm hover:bg-green-700 transition-colors text-sm font-medium">
+                                            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Subir a Nube
+                                        </button>
+                                    </div>
+                                    <p class="text-[11px] text-gray-500 leading-tight"><b>Nota:</b> Usa "Bajar" cuando abras el sistema en un equipo nuevo. Usa "Subir" para forzar que tus datos actuales reemplacen el Excel.</p>
                                 </div>
+                            </div>
+
+                            <!-- Respaldo Manual JSON -->
+                            <div class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2 border-b pb-2 border-gray-100 dark:border-gray-700">Respaldo Local (Backup)</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Descarga una copia de seguridad en tu dispositivo o restaura un archivo previo.</p>
                                 <div class="grid grid-cols-2 gap-3">
-                                    <button type="button" onclick="forceCloudSync()" class="w-full bg-blue-600 text-white py-2 rounded-lg shadow-sm hover:bg-blue-700 transition-colors text-sm font-medium">
-                                        <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Bajar de Nube
+                                    <button type="button" onclick="exportBackup()" class="w-full bg-gray-800 dark:bg-gray-700 text-white py-2 rounded-lg shadow-sm hover:bg-gray-900 transition-colors text-sm font-medium">
+                                        <i class="fa-solid fa-download mr-1"></i> Exportar JSON
                                     </button>
-                                    <button type="button" onclick="forceCloudUpload()" class="w-full bg-green-600 text-white py-2 rounded-lg shadow-sm hover:bg-green-700 transition-colors text-sm font-medium">
-                                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Subir a Nube
-                                    </button>
+                                    <label class="w-full bg-gray-100 dark:bg-dark-900 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 py-2 rounded-lg shadow-sm hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors text-sm font-medium text-center cursor-pointer">
+                                        <i class="fa-solid fa-upload mr-1"></i> Importar JSON
+                                        <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+                                    </label>
                                 </div>
-                                <p class="text-[11px] text-gray-500 leading-tight"><b>Nota:</b> Usa "Bajar" cuando abras el sistema en un equipo nuevo. Usa "Subir" para forzar que tus datos actuales reemplacen el Excel.</p>
                             </div>
                         </div>
 
                         <div class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 border-b pb-2 border-gray-100 dark:border-gray-700">Datos Generales</h3>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 border-b pb-2 border-gray-100 dark:border-gray-700">Datos Generales y Cláusulas Base</h3>
                             <form id="settings-form" class="space-y-4">
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nombre del Edificio</label>
                                     <input type="text" id="set-building" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white">
                                 </div>
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">URL del Logo (Opcional - Formato PNG/JPG)</label>
-                                    <input type="url" id="set-logo" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white" placeholder="https://mi-dominio.com/logo.png">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Dirección del Edificio</label>
+                                        <input type="text" id="set-address" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white" placeholder="Jr. Dos de Mayo 477, Huánuco">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">URL del Logo (PNG/JPG)</label>
+                                        <input type="url" id="set-logo" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white" placeholder="https://mi-dominio.com/logo.png">
+                                    </div>
                                 </div>
                                 <div class="grid grid-cols-2 gap-4">
                                     <div>
@@ -570,15 +596,21 @@
                                         <input type="text" id="set-currency" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white" placeholder="S/">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Teléfono</label>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Teléfono Administración</label>
                                         <input type="text" id="set-phone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white">
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Texto Base Contrato</label>
-                                    <textarea id="set-contract-text" rows="5" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white"></textarea>
+                                    <div class="flex justify-between items-center mb-1">
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Cláusulas Legales Base (Tercera a Séptima)</label>
+                                        <button type="button" onclick="restoreRecommendedContractText()" class="text-xs text-brand-600 hover:text-brand-700 dark:text-brand-400 font-semibold underline">
+                                            <i class="fa-solid fa-scale-balanced mr-1"></i> Cargar Modelo Legal Depurado
+                                        </button>
+                                    </div>
+                                    <textarea id="set-contract-text" rows="8" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-brand-500 focus:border-brand-500 dark:bg-dark-900 dark:border-gray-600 dark:text-white text-xs leading-relaxed"></textarea>
+                                    <p class="text-[11px] text-gray-500 mt-1">Nota: Las cláusulas <b>PRIMERA (Capacidad, visitas y no subarriendo)</b>, <b>SEGUNDA (Plazo determinado y entrega)</b> y <b>OCTAVA (Acuerdo Especial)</b> se generan automáticamente sin repetir contenido.</p>
                                 </div>
-                                <button type="button" onclick="saveSettings()" class="w-full bg-brand-600 text-white py-2 rounded-lg shadow-sm hover:bg-brand-700 transition-colors">Guardar Configuración</button>
+                                <button type="button" onclick="saveSettings()" class="w-full bg-brand-600 text-white py-2.5 rounded-lg shadow-sm hover:bg-brand-700 transition-colors font-medium">Guardar Configuración</button>
                             </form>
                         </div>
                     </div>
@@ -590,11 +622,11 @@
 
     <!-- MODALS -->
     <!-- Room Modal -->
-    <div id="room-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50">
-        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md mx-4">
+    <div id="room-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50 p-4">
+        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md">
             <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-bold text-gray-900 dark:text-white" id="room-modal-title">Nuevo Cuarto</h3>
-                <button onclick="closeModal('room-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fa-solid fa-times"></i></button>
+                <button onclick="closeModal('room-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1"><i class="fa-solid fa-times"></i></button>
             </div>
             <div class="p-4 space-y-4">
                 <input type="hidden" id="room-id">
@@ -626,19 +658,19 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Servicios / Observaciones</label>
                     <textarea id="room-obs" rows="2" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white"></textarea>
                 </div>
-                <button onclick="saveRoom()" class="w-full bg-brand-600 text-white py-2 rounded-lg font-medium hover:bg-brand-700">Guardar Cuarto</button>
+                <button onclick="saveRoom()" class="w-full bg-brand-600 text-white py-2.5 rounded-lg font-medium hover:bg-brand-700">Guardar Cuarto</button>
             </div>
         </div>
     </div>
 
     <!-- Tenant Modal -->
-    <div id="tenant-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50">
-        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-2xl mx-4">
+    <div id="tenant-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50 p-4">
+        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-2xl">
             <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-bold text-gray-900 dark:text-white" id="tenant-modal-title">Nuevo Inquilino</h3>
-                <button onclick="closeModal('tenant-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fa-solid fa-times"></i></button>
+                <button onclick="closeModal('tenant-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1"><i class="fa-solid fa-times"></i></button>
             </div>
-            <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 h-96 overflow-y-auto">
+            <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[70vh] overflow-y-auto">
                 <input type="hidden" id="tenant-id">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">DNI / Documento</label>
@@ -670,48 +702,122 @@
                 </div>
             </div>
             <div class="p-4 border-t border-gray-200 dark:border-gray-700">
-                <button onclick="saveTenant()" class="w-full bg-brand-600 text-white py-2 rounded-lg font-medium hover:bg-brand-700">Guardar Inquilino</button>
+                <button onclick="saveTenant()" class="w-full bg-brand-600 text-white py-2.5 rounded-lg font-medium hover:bg-brand-700">Guardar Inquilino</button>
             </div>
         </div>
     </div>
 
-    <!-- Contract Modal -->
-    <div id="contract-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50">
-        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md mx-4">
-            <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
-                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Generar Contrato</h3>
-                <button onclick="closeModal('contract-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fa-solid fa-times"></i></button>
+    <!-- Contract Modal (Capacidad de Ocupantes, Fecha de Firma vs Fecha de Entrega, Plazo y Acuerdos Especiales) -->
+    <div id="contract-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50 p-4">
+        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white" id="contract-modal-title">Generar Contrato Legal</h3>
+                <button onclick="closeModal('contract-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1"><i class="fa-solid fa-times"></i></button>
             </div>
-            <div class="p-4 space-y-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Inquilino</label>
-                    <select id="contract-tenant" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white"></select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Cuarto</label>
-                    <select id="contract-room" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white"></select>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 space-y-4 overflow-y-auto flex-1">
+                <input type="hidden" id="contract-id">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Monto Garantía</label>
-                        <input type="number" id="contract-guarantee" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Inquilino Titular</label>
+                        <select id="contract-tenant" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-sm"></select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Fecha Inicio</label>
-                        <input type="date" id="contract-start" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Cuarto</label>
+                        <select id="contract-room" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-sm"></select>
                     </div>
                 </div>
-                <button onclick="generateContract()" class="w-full bg-brand-600 text-white py-2 rounded-lg font-medium hover:bg-brand-700">Crear y Activar Contrato (Indefinido)</button>
+
+                <!-- Fechas y Plazo Legal -->
+                <div class="bg-blue-50/70 dark:bg-blue-900/20 p-3.5 rounded-xl border border-blue-100 dark:border-blue-800/60 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase text-blue-800 dark:text-blue-300"><i class="fa-solid fa-shield-halved mr-1"></i> Fechas, Plazo y Protección Legal</span>
+                        <span class="text-[10px] bg-blue-100 dark:bg-blue-800 text-blue-700 dark:text-blue-200 px-2 py-0.5 rounded-full font-semibold">Ley N° 30201</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">
+                                <i class="fa-solid fa-pen-nib mr-1 text-blue-500"></i> Fecha de Firma (Suscripción)
+                            </label>
+                            <input type="date" id="contract-sign-date" onchange="updateContractEndDate()" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-sm">
+                            <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">Día en que se firma e imprime el contrato.</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">
+                                <i class="fa-solid fa-key mr-1 text-green-600"></i> Inicio / Entrega del Cuarto
+                            </label>
+                            <input type="date" id="contract-start" onchange="updateContractEndDate()" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-sm">
+                            <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">Día real de ingreso y cómputo del alquiler.</p>
+                        </div>
+                    </div>
+                    <!-- Aviso dinámico cuando el contrato se firma con anticipación -->
+                    <div id="contract-advance-notice" class="hidden text-[11px] px-3 py-2 rounded-lg bg-blue-100/80 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 border border-blue-200 dark:border-blue-800"></div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">Modalidad de Plazo</label>
+                            <select id="contract-term-type" onchange="updateContractEndDate()" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-sm">
+                                <option value="3">Plazo Fijo - 3 Meses</option>
+                                <option value="6" selected>Plazo Fijo - 6 Meses</option>
+                                <option value="12">Plazo Fijo - 1 Año</option>
+                                <option value="1">Plazo Fijo - 1 Mes</option>
+                                <option value="custom">Fecha Exacta</option>
+                                <option value="Indefinido">Indefinido</option>
+                            </select>
+                        </div>
+                        <div id="contract-end-container">
+                            <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">Fecha Vencimiento</label>
+                            <input type="date" id="contract-end" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">Garantía (S/)</label>
+                            <input type="number" id="contract-guarantee" value="50" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Capacidad de Ocupantes (1, 2 o 3 por acuerdo especial) -->
+                <div class="bg-amber-50/70 dark:bg-amber-900/15 p-3.5 rounded-xl border border-amber-200 dark:border-amber-800/50 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase text-amber-800 dark:text-amber-300"><i class="fa-solid fa-people-roof mr-1"></i> Límite de Ocupantes en la Habitación</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">Personas Autorizadas</label>
+                        <select id="contract-occupancy" onchange="toggleOccupancyDetails()" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-sm font-medium">
+                            <option value="1">1 Persona — Uso Individual (Estándar)</option>
+                            <option value="2">2 Personas — Pareja / Compartido (Máx. general)</option>
+                            <option value="3">3 Personas — Acuerdo Especial Excepcional con Administración</option>
+                        </select>
+                    </div>
+
+                    <div id="occupancy-extra-container" class="hidden space-y-2 pt-1">
+                        <label class="block text-xs font-medium text-gray-700 dark:text-gray-300">
+                            Nombres y DNI de Acompañantes Autorizados <span class="text-amber-700 dark:text-amber-400 font-semibold">(Obligatorio para control)</span>
+                        </label>
+                        <textarea id="contract-extra-occupants" rows="2" placeholder="Ej: Ana Torres López (DNI 74125896), Carlos Ruiz (DNI 71234567)" class="w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-xs"></textarea>
+                    </div>
+                </div>
+
+                <!-- Cláusula / Acuerdo Especial Adicional (Solo para este contrato) -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Acuerdo Especial Adicional (Opcional - Solo este contrato)</label>
+                    <textarea id="contract-special-clause" rows="2" placeholder="Ej: Por acuerdo con la administración, se autoriza el ingreso de 3 personas con un ajuste de S/ 50 en servicios de agua y luz..." class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white text-xs"></textarea>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700 shrink-0">
+                <button onclick="generateContract()" id="btn-save-contract" class="w-full bg-brand-600 text-white py-2.5 rounded-lg font-medium hover:bg-brand-700 transition-colors">
+                    Crear y Activar Contrato
+                </button>
             </div>
         </div>
     </div>
 
     <!-- Payment Modal -->
-    <div id="payment-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50">
-        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md mx-4">
+    <div id="payment-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50 p-4">
+        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md">
             <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-bold text-gray-900 dark:text-white">Registrar Pago</h3>
-                <button onclick="closeModal('payment-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fa-solid fa-times"></i></button>
+                <button onclick="closeModal('payment-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1"><i class="fa-solid fa-times"></i></button>
             </div>
             <div class="p-4 space-y-4">
                 <div>
@@ -744,17 +850,17 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Observación (Opcional)</label>
                     <input type="text" id="pay-obs" placeholder="Ej: Pago parcial por 15 días" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white">
                 </div>
-                <button onclick="savePayment()" class="w-full bg-green-600 text-white py-2 rounded-lg font-medium hover:bg-green-700">Confirmar Pago</button>
+                <button onclick="savePayment()" class="w-full bg-green-600 text-white py-2.5 rounded-lg font-medium hover:bg-green-700">Confirmar Pago</button>
             </div>
         </div>
     </div>
 
     <!-- Owner Payment Modal -->
-    <div id="owner-payment-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50">
-        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md mx-4">
+    <div id="owner-payment-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-50 p-4">
+        <div class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md">
             <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-bold text-gray-900 dark:text-white">Liquidación al Propietario</h3>
-                <button onclick="closeModal('owner-payment-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><i class="fa-solid fa-times"></i></button>
+                <button onclick="closeModal('owner-payment-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1"><i class="fa-solid fa-times"></i></button>
             </div>
             <div class="p-4 space-y-4">
                 <div class="grid grid-cols-2 gap-4">
@@ -783,7 +889,7 @@
                         <input type="text" id="pay-owner-ref" class="mt-1 w-full px-3 py-2 border rounded-lg dark:bg-dark-900 dark:border-gray-600 dark:text-white">
                     </div>
                 </div>
-                <button onclick="saveOwnerPayment()" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700">Registrar Liquidación</button>
+                <button onclick="saveOwnerPayment()" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg font-medium hover:bg-indigo-700">Registrar Liquidación</button>
             </div>
         </div>
     </div>
@@ -796,10 +902,35 @@
         
         // URL FIJA DE GOOGLE SHEETS
         const FIXED_GOOGLE_URL = "https://script.google.com/macros/s/AKfycbxryP8QjcxIRzLVt_66A00T8RYThLbf4A6uyrkZWaM302wCpcOPkeOVixCFTqpOd1aqCA/exec";
+
+        // Cláusulas base depuradas (Tercera a Séptima) — Sin redundancia con Primera (Ocupantes/Visitas/Subarriendo) ni Segunda (Plazo/Entrega)
+        const RECOMMENDED_CONTRACT_TEXT = 
+`TERCERA.- RENTA MENSUAL, PAGO ADELANTADO Y MORA AUTOMÁTICA: La renta mensual pactada se abonará estrictamente por adelantado en la fecha de inicio de cada periodo mensual. Al amparo de la autonomía contractual (Art. 1354° del Código Civil), las partes pactan que no existen periodos de gracia prolongados: el vencimiento de la fecha de pago constituye en mora automática a EL INQUILINO (Art. 1333° inc. 1 del Código Civil).
+
+CUARTA.- DEPÓSITO DE GARANTÍA, CONSERVACIÓN Y MEJORAS: La habitación se entrega en óptimas condiciones de habitabilidad, pintura y limpieza, y deberá devolverse exactamente en el mismo estado. El depósito de garantía responde exclusivamente por daños, deterioro, manchas en paredes, pérdida de llaves, falta de limpieza o servicios impagos al desocupar, y NO podrá ser utilizado como pago del último mes de renta salvo autorización escrita de LA ADMINISTRACIÓN. EL INQUILINO no podrá perforar paredes ni hacer modificaciones; toda mejora no autorizada quedará en beneficio del inmueble sin derecho a reembolso (Art. 917° del Código Civil).
+
+QUINTA.- NORMAS DE CONVIVENCIA, DESCANSO Y PROHIBICIÓN DE MASCOTAS: El edificio aloja a residentes y profesionales, primando estrictamente el derecho al descanso. Queda prohibido generar ruidos molestos, realizar reuniones sociales, ingerir licor en áreas comunes o usar equipos de sonido a alto volumen. Por higiene y tranquilidad general, queda prohibido el ingreso o tenencia de mascotas de cualquier especie.
+
+SEXTA.- CLÁUSULA RESOLUTORIA EXPRESA (ART. 1430° C.C.) Y EXCLUSIÓN DE PLAZOS DE ESPERA DE DOS MESES Y QUINCE DÍAS: Las partes pactan expresamente, en ejercicio de su libertad contractual y al amparo del artículo 1430° del Código Civil, dejar sin efecto el plazo supletorio de dos (02) meses y quince (15) días previsto en el inciso 1 del artículo 1697° del Código Civil. En consecuencia, el presente contrato quedará resuelto de pleno derecho de manera inmediata —bastando comunicación escrita o vía WhatsApp oficial registrado— si EL INQUILINO incurre en cualquiera de las siguientes causales: (a) atraso mayor a cinco (05) días calendario en el pago de un (01) solo mes de renta; (b) incumplir la Cláusula Primera sobre límite de ocupantes, visitas que pernocten o subarriendo; o (c) infringir las normas de convivencia, mascotas o dañar el inmueble. Comunicada la resolución, EL INQUILINO renuncia a cualquier plazo de gracia adicional y se obliga a desocupar y restituir las llaves en un plazo improrrogable de cuarenta y ocho (48) horas.
+
+SÉPTIMA.- ALLANAMIENTO A FUTURO (LEY N° 30201), DESALOJO NOTARIAL (LEY N° 30933) Y PENALIDAD POR RETENCIÓN (ART. 1704° C.C.): De conformidad con el artículo 594° del Código Procesal Civil (modificado por la Ley N° 30201), EL INQUILINO se allana expresa e irrevocablemente a la futura demanda de desalojo por vencimiento del plazo determinado o por resolución del contrato por falta de pago. Asimismo, las partes se someten expresamente al procedimiento especial de Desalojo con Intervención Notarial regulado por la Ley N° 30933 en caso de formalización notarial. Conforme al artículo 1704° del Código Civil, por cada día que EL INQUILINO permanezca en la habitación luego de vencido o resuelto el contrato, pagará una penalidad diaria equivalente al doble (200%) de la renta diaria proporcional, sin que su permanencia ni el cobro de dicha penalidad impliquen renovación o prórroga tácita. Para toda controversia, las partes se someten a la competencia de los Jueces de Huánuco y validan las notificaciones cursadas al WhatsApp y correo electrónico declarados.`;
+
+        // Detecta plantillas anteriores guardadas en Google Sheets / LocalStorage y las actualiza sin perder personalizaciones propias
+        function upgradeLegacyContractText(text) {
+            if (!text || typeof text !== 'string') return RECOMMENDED_CONTRACT_TEXT;
+            const trimmed = text.trim();
+            const isOldV1 = trimmed.startsWith("1. RENTA Y PAGOS:") && trimmed.includes("5. VISITAS Y RESTRICCIONES:");
+            const isOldV2 = trimmed.startsWith("PRIMERA.- RENTA, PAGO ADELANTADO Y MORA:") && trimmed.includes("CUARTA.- PROHIBICIÓN DE SUBARRIENDO Y CESIÓN:");
+            if (isOldV1 || isOldV2) {
+                return RECOMMENDED_CONTRACT_TEXT;
+            }
+            return text;
+        }
         
         // Datos por defecto puros
         const defaultSettings = {
             buildingName: "EDIFICIO RESIDENCIAL CHANG",
+            address: "Jr. Dos de Mayo 477, Huánuco",
             logoUrl: "https://i.imgur.com/6yqwpYs.png",
             ownerName: "Karin Lizeth Gómez Barrueta",
             ownerDni: "42890721",
@@ -808,7 +939,7 @@
             currency: "S/",
             phone: "+51989982916",
             googleSheetUrl: FIXED_GOOGLE_URL,
-            contractText: "1. RENTA Y PAGOS: La pensión mensual pactada se abonará estrictamente por adelantado. El retraso recurrente es causal de resolución.\n\n2. GARANTÍA Y CONSERVACIÓN (S/ 50.00): La habitación se entrega en óptimas condiciones de uso y limpieza. Al desocupar, deberá devolverse tal cual fue entregada. Cualquier daño, deterioro, mancha en las paredes o falta de limpieza será descontada de la garantía.\n\n3. CONVIVENCIA Y DESCANSO: El edificio aloja a profesionales, primando el derecho al descanso. Queda terminantemente prohibido generar ruidos molestos, realizar reuniones sociales o usar dispositivos a alto volumen.\n\n4. MASCOTAS: Por higiene y tranquilidad mutua, no se admite el ingreso ni tenencia de animales de ninguna especie.\n\n5. VISITAS Y RESTRICCIONES: El cuarto es de uso exclusivo del titular. Se prohíbe subarrendar o permitir que terceros pernocten (duerman) en la habitación sin autorización previa de la administración.\n\nEl incumplimiento de cualquiera de estas normativas facultará a la administración a resolver el contrato de manera inmediata, sin lugar a reclamo."
+            contractText: RECOMMENDED_CONTRACT_TEXT
         };
 
         let savedData = {};
@@ -818,12 +949,13 @@
                 savedData = JSON.parse(localStr); 
                 if(savedData.settings) {
                     savedData.settings.googleSheetUrl = FIXED_GOOGLE_URL;
+                    savedData.settings.contractText = upgradeLegacyContractText(savedData.settings.contractText);
                 }
             }
         } catch(e) {}
 
         let db = {
-            lastUpdated: savedData.lastUpdated || 0, // MARCA DE TIEMPO INTELIGENTE
+            lastUpdated: savedData.lastUpdated || 0,
             settings: { ...defaultSettings, ...(savedData.settings || {}) },
             rooms: savedData.rooms || [],
             tenants: savedData.tenants || [],
@@ -857,12 +989,11 @@
             }
         }
 
-        async function syncFromCloud() {
+        async function syncFromCloud(forceOverride = false) {
             if (!db.settings.googleSheetUrl) return false;
             try {
                 updateCloudUI('syncing');
                 
-                // Evitamos el caché para leer datos frescos
                 let fetchUrl = db.settings.googleSheetUrl + "?nocache=" + new Date().getTime();
                 let response = await fetch(fetchUrl, { cache: 'no-store' });
                 
@@ -875,15 +1006,17 @@
                 let cloudTime = cloudData.lastUpdated || 0;
                 
                 if (cloudData && cloudData.rooms && cloudData.rooms.length > 0) {
-                    if (cloudTime >= localTime) {
-                        // El Excel tiene los datos más recientes o iguales: Actualizamos la PC/Celular.
-                        db = cloudData;
+                    if (forceOverride || cloudTime >= localTime) {
+                        const mergedSettings = { ...defaultSettings, ...(cloudData.settings || {}), googleSheetUrl: FIXED_GOOGLE_URL };
+                        mergedSettings.contractText = upgradeLegacyContractText(mergedSettings.contractText);
+                        db = {
+                            ...cloudData,
+                            settings: mergedSettings
+                        };
                         localStorage.setItem(DB_KEY, JSON.stringify(db));
                         updateCloudUI('success');
                         return true;
                     } else {
-                        // La PC/Celular tiene datos más nuevos que el Excel (ej: se cerró rápido antes).
-                        // Reparamos el Excel enviándole la información local automáticamente.
                         saveData();
                         return true;
                     }
@@ -897,8 +1030,46 @@
             return false;
         }
 
+        async function forceCloudSync() {
+            Swal.fire({ title: 'Sincronizando...', text: 'Descargando datos desde Google Sheets', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            const ok = await syncFromCloud(true);
+            Swal.close();
+            if (ok) {
+                refreshAllViews();
+                Swal.fire('Sincronizado', 'Datos actualizados desde Google Sheets.', 'success');
+            } else {
+                Swal.fire('Aviso', 'No se encontraron datos más recientes o hubo un problema de red.', 'info');
+            }
+        }
+
+        async function forceCloudUpload() {
+            if (!db.settings.googleSheetUrl) return Swal.fire('Error', 'No hay URL de nube configurada.', 'error');
+            Swal.fire({ title: 'Subiendo...', text: 'Guardando respaldo en Google Sheets', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            try {
+                db.lastUpdated = new Date().getTime();
+                localStorage.setItem(DB_KEY, JSON.stringify(db));
+                const response = await fetch(db.settings.googleSheetUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(db)
+                });
+                const result = await response.text();
+                Swal.close();
+                if (!result.includes("Error")) {
+                    updateCloudUI('success');
+                    Swal.fire('Subido', 'Tus datos locales fueron guardados en Google Sheets.', 'success');
+                } else {
+                    updateCloudUI('error');
+                    Swal.fire('Error', 'Google Sheets devolvió un error al guardar.', 'error');
+                }
+            } catch(e) {
+                Swal.close();
+                updateCloudUI('error');
+                Swal.fire('Error de Red', 'No se pudo conectar con Google Sheets.', 'error');
+            }
+        }
+
         function saveData() {
-            // Se actualiza la marca de tiempo a "AHORA MISMO" cada vez que creas algo
             db.lastUpdated = new Date().getTime();
             localStorage.setItem(DB_KEY, JSON.stringify(db));
             
@@ -919,15 +1090,26 @@
             }
         }
 
+        function refreshAllViews() {
+            document.getElementById('sidebar-building-name').textContent = db.settings.buildingName;
+            renderDashboard();
+            renderRooms();
+            renderTenants();
+            renderContracts();
+            renderPayments();
+            renderOwnerPayments();
+            loadSettingsForm();
+        }
+
         // --- 2. INICIALIZACIÓN ---
         async function initApp() {
             if(sessionStorage.getItem('auth') !== 'true') {
                 document.getElementById('login-screen').classList.remove('hidden');
             } else {
-                // Descarga automática en segundo plano al abrir la página
                 if (db.settings.googleSheetUrl) {
                     await syncFromCloud();
                 }
+                if (db.rooms.length === 0) generateDefaultRooms();
                 showMainApp();
             }
 
@@ -958,20 +1140,21 @@
             saveData();
         }
 
-        // --- 3. EVENT LISTENERS & UI ---
+        // --- 3. EVENT LISTENERS & UTILIDADES ---
         function setupEventListeners() {
             document.getElementById('login-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                let user = document.getElementById('login-user').value;
+                let user = document.getElementById('login-user').value.trim();
                 let pass = document.getElementById('login-pass').value;
                 if(user === 'admin' && pass === 'admin123') {
                     sessionStorage.setItem('auth', 'true');
                     
                     if (db.settings.googleSheetUrl) {
-                        Swal.fire({ title: 'Entrando...', text: 'Sincronizando', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+                        Swal.fire({ title: 'Entrando...', text: 'Sincronizando con la nube', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
                         await syncFromCloud();
                         Swal.close();
                     }
+                    if (db.rooms.length === 0) generateDefaultRooms();
                     showMainApp();
                 } else {
                     Swal.fire({ icon: 'error', title: 'Error', text: 'Credenciales incorrectas' });
@@ -1055,7 +1238,27 @@
             document.querySelectorAll(`#${id} input:not([type=hidden]), #${id} textarea`).forEach(el => el.value = '');
         }
         function generateId() { return Math.random().toString(36).substr(2, 9); }
-        function formatCurrency(amount) { return `${db.settings.currency} ${parseFloat(amount).toFixed(2)}`; }
+        function formatCurrency(amount) { return `${db.settings.currency} ${parseFloat(amount || 0).toFixed(2)}`; }
+
+        // Convierte una fecha "YYYY-MM-DD" a texto formal en español sin desfase de zona horaria
+        function formatDateLongES(dateStr) {
+            if (!dateStr || dateStr === 'Indefinido') return dateStr || 'N/A';
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return dateStr;
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            return d.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // Calcula diferencia en días calendario (dateStrB - dateStrA)
+        function diffDaysBetweenDates(dateStrA, dateStrB) {
+            if (!dateStrA || !dateStrB) return 0;
+            const [y1, m1, d1] = dateStrA.split('-').map(Number);
+            const [y2, m2, d2] = dateStrB.split('-').map(Number);
+            if (!y1 || !y2) return 0;
+            const t1 = new Date(y1, m1 - 1, d1).getTime();
+            const t2 = new Date(y2, m2 - 1, d2).getTime();
+            return Math.round((t2 - t1) / (1000 * 60 * 60 * 24));
+        }
 
         // --- 4. DASHBOARD ---
         function renderDashboard() {
@@ -1074,11 +1277,11 @@
             document.getElementById('dash-income').textContent = formatCurrency(income);
 
             let expiringCount = db.contracts.filter(c => {
-                if(c.status !== 'Activo' || c.endDate === 'Indefinido') return false;
-                let end = new Date(c.endDate);
-                let diffTime = Math.abs(end - now);
+                if(c.status !== 'Activo' || !c.endDate || c.endDate === 'Indefinido') return false;
+                let end = new Date(c.endDate + 'T23:59:59');
+                let diffTime = end - now;
                 let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                return diffDays <= 30 && end >= now;
+                return diffDays <= 30 && diffDays >= -7;
             }).length;
             document.getElementById('dash-expiring').textContent = expiringCount;
 
@@ -1101,18 +1304,15 @@
             db.contracts.filter(c => c.status === 'Activo').forEach(c => {
                 let t = db.tenants.find(x => x.id === c.tenantId);
                 let r = db.rooms.find(x => x.id === c.roomId);
-                if(!t || !r) return;
+                if(!t || !r || !c.startDate) return;
 
                 let [startYear, startMonth, startDay] = c.startDate.split('-').map(Number);
                 
-                // NUEVA LÓGICA: Solo revisamos una ventana corta (desde hace 2 meses hasta 1 mes adelante)
-                // Así evitamos escanear y revivir deudas de hace un año.
                 for (let offset = -2; offset <= 1; offset++) {
                     let checkDate = new Date(now.getFullYear(), now.getMonth() + offset, 1);
                     let checkYear = checkDate.getFullYear();
-                    let checkMonth = checkDate.getMonth(); // 0-11
+                    let checkMonth = checkDate.getMonth();
                     
-                    // Ignorar si es antes de que iniciara el contrato
                     if (checkYear < startYear || (checkYear === startYear && checkMonth < (startMonth - 1))) {
                         continue;
                     }
@@ -1126,8 +1326,6 @@
                     
                     if (diffDays <= 3) {
                         let monthStr = `${checkYear}-${String(checkMonth+1).padStart(2,'0')}`;
-                        
-                        // IMPORTANTE: Si ya está 'Pagado' o 'Anulado' (Borrado), no mostramos la alerta
                         let isPaid = db.payments.some(p => p.contractId === c.id && p.month === monthStr && (p.status === 'Pagado' || p.status === 'Anulado'));
                         
                         if (!isPaid) {
@@ -1141,7 +1339,6 @@
                                 });
                                 addedNewPending = true;
                             }
-                            // Solo mostramos la alerta más antigua de este rango corto y nos detenemos
                             break; 
                         }
                     }
@@ -1193,7 +1390,6 @@
                                     <a href="${wspUrl}" target="_blank" class="inline-flex items-center px-3 py-1.5 bg-green-500 hover:bg-green-600 text-white text-xs font-medium rounded-lg transition-colors shadow-sm" title="Cobrar por WhatsApp">
                                         <i class="fa-brands fa-whatsapp mr-1 text-sm"></i> Cobrar
                                     </a>
-                                    <!-- BOTÓN PARA BORRAR LA ALERTA -->
                                     <button onclick="dismissAlert('${item.contract.id}', '${item.monthStr}')" class="inline-flex items-center px-3 py-1.5 bg-gray-500 hover:bg-gray-600 text-white text-xs font-medium rounded-lg transition-colors shadow-sm" title="Limpiar historial de alertas">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
@@ -1205,7 +1401,6 @@
             }
         }
 
-        // --- BOTONES DE ACCIÓN PARA EL DASHBOARD ---
         function quickPayAlert(contractId, monthStr) {
             Swal.fire({
                 title: '¿Confirmar Pago?',
@@ -1239,7 +1434,6 @@
             });
         }
 
-        // NUEVO PODER DE BORRADO: Limpia todas las deudas pasadas de golpe
         function dismissAlert(contractId, monthStr) {
             Swal.fire({
                 title: '¿Limpiar Historial?',
@@ -1257,8 +1451,6 @@
                     let startMonthStr = c.startDate.substring(0,7);
                     
                     let [sYear, sMonth] = startMonthStr.split('-').map(Number);
-                    
-                    // Calculamos el mes actual para anular hasta hoy
                     let now = new Date();
                     let eYear = now.getFullYear();
                     let eMonth = now.getMonth() + 1;
@@ -1266,10 +1458,8 @@
                     let currY = sYear;
                     let currM = sMonth;
                     
-                    // Bucle maestro: Convierte en 'Anulado' todos los meses hasta el actual
                     while (currY < eYear || (currY === eYear && currM <= eMonth)) {
                         let mStr = `${currY}-${String(currM).padStart(2,'0')}`;
-                        
                         let existing = db.payments.find(p => p.contractId === contractId && p.month === mStr && p.status === 'Pendiente');
                         if (existing) {
                             existing.status = 'Anulado';
@@ -1306,7 +1496,7 @@
             });
 
             const getColor = (r) => {
-                if(r.status === 'Mantenimiento') return 'bg-blue-500';
+                if(r.status === 'Mantenimiento') return 'bg-blue-500 text-white';
                 if(r.status === 'Libre') return 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400';
                 
                 let contract = db.contracts.find(c => c.roomId === r.id && c.status === 'Activo');
@@ -1347,7 +1537,6 @@
 
         function renderChart() {
             const ctx = document.getElementById('incomeChart').getContext('2d');
-            
             let months = [];
             let data = [];
             let now = new Date();
@@ -1392,10 +1581,16 @@
         function updateChartTheme() { renderChart(); }
 
         // --- 5. MÓDULO CUARTOS ---
+        function openNewRoomModal() {
+            document.getElementById('room-modal-title').textContent = 'Nuevo Cuarto';
+            document.getElementById('room-id').value = '';
+            document.getElementById('room-status').value = 'Libre';
+            openModal('room-modal');
+        }
+
         function renderRooms() {
             const tbody = document.getElementById('rooms-table-body');
             tbody.innerHTML = '';
-            
             let sortedRooms = [...db.rooms].sort((a,b) => a.num.localeCompare(b.num));
             
             sortedRooms.forEach(room => {
@@ -1479,11 +1674,17 @@
         }
 
         // --- 6. MÓDULO INQUILINOS ---
+        function openNewTenantModal() {
+            document.getElementById('tenant-modal-title').textContent = 'Nuevo Inquilino';
+            document.getElementById('tenant-id').value = '';
+            openModal('tenant-modal');
+        }
+
         function renderTenants() {
             const tbody = document.getElementById('tenants-table-body');
             tbody.innerHTML = '';
-            
             let now = new Date();
+            let todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
             db.tenants.forEach(t => {
                 let activeContract = db.contracts.find(c => c.tenantId === t.id && c.status === 'Activo');
@@ -1491,23 +1692,37 @@
                 
                 if (activeContract) {
                     let room = db.rooms.find(r => r.id === activeContract.roomId);
-                    
-                    let start = new Date(activeContract.startDate);
-                    let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
-                    if (now.getDate() < start.getDate()) months--; 
-                    months = Math.max(0, months); 
-                    
-                    let timeText = months === 0 ? 'Menos de 1 mes' : `${months} mes(es)`;
-                    
-                    assignedRoomHTML = `
-                        <div class="font-bold text-gray-900 dark:text-white">Cuarto ${room ? room.num : '?'}</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 mt-1" title="Fecha de entrada">
-                            <i class="fa-regular fa-calendar-check mr-1"></i> Ingresó: ${activeContract.startDate}
-                        </div>
-                        <div class="inline-block mt-1.5 px-2 py-0.5 bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 text-[11px] font-semibold rounded-md border border-brand-200 dark:border-brand-800">
-                            <i class="fa-solid fa-clock-rotate-left mr-1"></i> Lleva ${timeText}
-                        </div>
-                    `;
+                    let [sy, sm, sd] = (activeContract.startDate || '').split('-').map(Number);
+                    let start = sy ? new Date(sy, sm - 1, sd) : new Date(activeContract.startDate);
+                    let isFutureEntry = start > todayStart;
+
+                    if (isFutureEntry) {
+                        let daysUntil = Math.round((start.getTime() - todayStart.getTime()) / (1000 * 60 * 60 * 24));
+                        assignedRoomHTML = `
+                            <div class="font-bold text-gray-900 dark:text-white">Cuarto ${room ? room.num : '?'}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1" title="Fecha programada de entrega">
+                                <i class="fa-solid fa-key mr-1 text-amber-500"></i> Ingresa: ${activeContract.startDate}
+                            </div>
+                            <div class="inline-block mt-1.5 px-2 py-0.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-[11px] font-semibold rounded-md border border-amber-200 dark:border-amber-800">
+                                <i class="fa-regular fa-clock mr-1"></i> Entrega en ${daysUntil} día(s)
+                            </div>
+                        `;
+                    } else {
+                        let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+                        if (now.getDate() < start.getDate()) months--; 
+                        months = Math.max(0, months); 
+                        let timeText = months === 0 ? 'Menos de 1 mes' : `${months} mes(es)`;
+                        
+                        assignedRoomHTML = `
+                            <div class="font-bold text-gray-900 dark:text-white">Cuarto ${room ? room.num : '?'}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1" title="Fecha de entrada">
+                                <i class="fa-regular fa-calendar-check mr-1"></i> Ingresó: ${activeContract.startDate}
+                            </div>
+                            <div class="inline-block mt-1.5 px-2 py-0.5 bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 text-[11px] font-semibold rounded-md border border-brand-200 dark:border-brand-800">
+                                <i class="fa-solid fa-clock-rotate-left mr-1"></i> Lleva ${timeText}
+                            </div>
+                        `;
+                    }
                 }
 
                 let wspLink = t.phone ? `<a href="https://wa.me/${t.phone.replace(/\D/g,'')}?text=Hola%20${encodeURIComponent(t.name)},%20le%20escribimos%20de%20${encodeURIComponent(db.settings.buildingName)}" target="_blank" class="text-green-500 hover:text-green-600 mr-2" title="WhatsApp"><i class="fa-brands fa-whatsapp text-lg"></i></a>` : '';
@@ -1540,19 +1755,19 @@
 
         function saveTenant() {
             let id = document.getElementById('tenant-id').value;
-            let dni = document.getElementById('tenant-dni').value;
-            let name = document.getElementById('tenant-name').value;
+            let dni = document.getElementById('tenant-dni').value.trim();
+            let name = document.getElementById('tenant-name').value.trim();
             
             if(!dni || !name) return Swal.fire('Error', 'DNI y Nombre son obligatorios', 'error');
 
             let tenantData = {
                 id: id || generateId(),
                 dni, name,
-                phone: document.getElementById('tenant-phone').value,
-                email: document.getElementById('tenant-email').value,
-                job: document.getElementById('tenant-job').value,
-                emergency: document.getElementById('tenant-emergency').value,
-                obs: document.getElementById('tenant-obs').value
+                phone: document.getElementById('tenant-phone').value.trim(),
+                email: document.getElementById('tenant-email').value.trim(),
+                job: document.getElementById('tenant-job').value.trim(),
+                emergency: document.getElementById('tenant-emergency').value.trim(),
+                obs: document.getElementById('tenant-obs').value.trim()
             };
 
             if(id) {
@@ -1570,15 +1785,16 @@
 
         function editTenant(id) {
             let t = db.tenants.find(x => x.id === id);
+            if (!t) return;
             document.getElementById('tenant-modal-title').textContent = 'Editar Inquilino';
             document.getElementById('tenant-id').value = t.id;
-            document.getElementById('tenant-dni').value = t.dni;
-            document.getElementById('tenant-name').value = t.name;
-            document.getElementById('tenant-phone').value = t.phone;
-            document.getElementById('tenant-email').value = t.email;
-            document.getElementById('tenant-job').value = t.job;
-            document.getElementById('tenant-emergency').value = t.emergency;
-            document.getElementById('tenant-obs').value = t.obs;
+            document.getElementById('tenant-dni').value = t.dni || '';
+            document.getElementById('tenant-name').value = t.name || '';
+            document.getElementById('tenant-phone').value = t.phone || '';
+            document.getElementById('tenant-email').value = t.email || '';
+            document.getElementById('tenant-job').value = t.job || '';
+            document.getElementById('tenant-emergency').value = t.emergency || '';
+            document.getElementById('tenant-obs').value = t.obs || '';
             openModal('tenant-modal');
         }
 
@@ -1599,17 +1815,146 @@
         }
 
         // --- 7. MÓDULO CONTRATOS ---
+        function populateContractDropdowns(editingContract) {
+            let selectTenant = document.getElementById('contract-tenant');
+            selectTenant.innerHTML = '<option value="">Seleccione Inquilino...</option>';
+            db.tenants.forEach(t => {
+                selectTenant.innerHTML += `<option value="${t.id}">${t.name} (${t.dni})</option>`;
+            });
+
+            let selectRoom = document.getElementById('contract-room');
+            selectRoom.innerHTML = '<option value="">Seleccione Cuarto Libre...</option>';
+            let availableRooms = db.rooms.filter(r => r.status === 'Libre' || (editingContract && r.id === editingContract.roomId));
+            availableRooms.sort((a, b) => a.num.localeCompare(b.num)).forEach(r => {
+                selectRoom.innerHTML += `<option value="${r.id}">Cuarto ${r.num} - ${formatCurrency(r.price)}</option>`;
+            });
+        }
+
+        function toggleOccupancyDetails() {
+            const occ = parseInt(document.getElementById('contract-occupancy').value, 10) || 1;
+            const extraBox = document.getElementById('occupancy-extra-container');
+            if (occ > 1) {
+                extraBox.classList.remove('hidden');
+            } else {
+                extraBox.classList.add('hidden');
+            }
+        }
+
+        function openNewContractModal() {
+            populateContractDropdowns(null);
+            document.getElementById('contract-id').value = '';
+            document.getElementById('contract-modal-title').textContent = 'Generar Contrato Legal';
+            document.getElementById('btn-save-contract').textContent = 'Crear y Activar Contrato';
+            document.getElementById('contract-tenant').disabled = false;
+            document.getElementById('contract-room').disabled = false;
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('contract-sign-date').value = todayStr;
+            document.getElementById('contract-start').value = todayStr;
+            document.getElementById('contract-term-type').value = '6';
+            document.getElementById('contract-guarantee').value = '50';
+            document.getElementById('contract-occupancy').value = '1';
+            document.getElementById('contract-extra-occupants').value = '';
+            document.getElementById('contract-special-clause').value = '';
+
+            updateContractEndDate();
+            toggleOccupancyDetails();
+            openModal('contract-modal');
+        }
+
+        function editContract(id) {
+            let c = db.contracts.find(x => x.id === id);
+            if (!c) return;
+
+            populateContractDropdowns(c);
+            document.getElementById('contract-id').value = c.id;
+            document.getElementById('contract-modal-title').textContent = 'Editar Condiciones del Contrato';
+            document.getElementById('btn-save-contract').textContent = 'Guardar Cambios del Contrato';
+
+            document.getElementById('contract-tenant').value = c.tenantId;
+            document.getElementById('contract-room').value = c.roomId;
+            document.getElementById('contract-tenant').disabled = true;
+            document.getElementById('contract-room').disabled = true;
+
+            const fallbackSignDate = c.signDate || (c.createdAt ? c.createdAt.split('T')[0] : c.startDate) || '';
+            document.getElementById('contract-sign-date').value = fallbackSignDate;
+            document.getElementById('contract-start').value = c.startDate || '';
+            document.getElementById('contract-guarantee').value = c.guarantee || 0;
+
+            if (!c.endDate || c.endDate === 'Indefinido') {
+                document.getElementById('contract-term-type').value = 'Indefinido';
+                document.getElementById('contract-end').value = '';
+            } else {
+                document.getElementById('contract-term-type').value = 'custom';
+                document.getElementById('contract-end').value = c.endDate;
+            }
+            updateContractEndDate(true);
+
+            document.getElementById('contract-occupancy').value = String(c.maxOccupants || 1);
+            document.getElementById('contract-extra-occupants').value = c.extraOccupants || '';
+            document.getElementById('contract-special-clause').value = c.specialClause || '';
+            toggleOccupancyDetails();
+
+            openModal('contract-modal');
+        }
+
+        function updateContractEndDate(keepCustomDate = false) {
+            const termType = document.getElementById('contract-term-type').value;
+            const signVal = document.getElementById('contract-sign-date').value;
+            const startVal = document.getElementById('contract-start').value;
+            const endContainer = document.getElementById('contract-end-container');
+            const endInput = document.getElementById('contract-end');
+            const noticeEl = document.getElementById('contract-advance-notice');
+
+            // Mostrar aviso claro si el contrato se firma días antes de la entrega del cuarto
+            if (noticeEl) {
+                if (signVal && startVal) {
+                    const diff = diffDaysBetweenDates(signVal, startVal);
+                    if (diff > 0) {
+                        noticeEl.className = "text-[11px] px-3 py-2 rounded-lg bg-blue-100/80 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 border border-blue-200 dark:border-blue-800";
+                        noticeEl.innerHTML = `<i class="fa-solid fa-calendar-day mr-1"></i> <b>Contrato anticipado (${diff} día${diff === 1 ? '' : 's'} antes):</b> Se firma el <b>${signVal}</b>, pero la entrega de llaves, el plazo y los cobros correrán desde el <b>${startVal}</b>.`;
+                    } else if (diff < 0) {
+                        noticeEl.className = "text-[11px] px-3 py-2 rounded-lg bg-amber-100/80 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800";
+                        noticeEl.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> <b>Regularización:</b> La fecha de firma (<b>${signVal}</b>) es posterior al inicio del cuarto (<b>${startVal}</b>).`;
+                    } else {
+                        noticeEl.classList.add('hidden');
+                    }
+                } else {
+                    noticeEl.classList.add('hidden');
+                }
+            }
+
+            if (termType === 'Indefinido') {
+                endContainer.classList.add('opacity-40', 'pointer-events-none');
+                endInput.value = '';
+                return;
+            }
+
+            endContainer.classList.remove('opacity-40', 'pointer-events-none');
+
+            if (termType === 'custom') {
+                if (!keepCustomDate && !endInput.value && startVal) {
+                    const d = new Date(startVal + 'T12:00:00');
+                    d.setMonth(d.getMonth() + 6);
+                    endInput.value = d.toISOString().split('T')[0];
+                }
+                return;
+            }
+
+            if (startVal) {
+                const monthsToAdd = parseInt(termType, 10);
+                const d = new Date(startVal + 'T12:00:00');
+                d.setMonth(d.getMonth() + monthsToAdd);
+                endInput.value = d.toISOString().split('T')[0];
+            }
+        }
+
         function renderContracts() {
             const tbody = document.getElementById('contracts-table-body');
             tbody.innerHTML = '';
-            
-            let selectTenant = document.getElementById('contract-tenant');
-            selectTenant.innerHTML = '<option value="">Seleccione Inquilino...</option>';
-            db.tenants.forEach(t => selectTenant.innerHTML += `<option value="${t.id}">${t.name} (${t.dni})</option>`);
-            
-            let selectRoom = document.getElementById('contract-room');
-            selectRoom.innerHTML = '<option value="">Seleccione Cuarto Libre...</option>';
-            db.rooms.filter(r => r.status === 'Libre').forEach(r => selectRoom.innerHTML += `<option value="${r.id}">Cuarto ${r.num} - ${formatCurrency(r.price)}</option>`);
+            populateContractDropdowns(null);
+
+            const todayStr = new Date().toISOString().split('T')[0];
 
             db.contracts.forEach(c => {
                 let tenant = db.tenants.find(t => t.id === c.tenantId);
@@ -1618,20 +1963,47 @@
                 
                 let badge = c.status === 'Activo' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
                 
-                let wspText = encodeURIComponent(`Hola ${tenant.name}, le enviamos el contrato de alquiler del Cuarto ${room.num} en ${db.settings.buildingName}. Saludos.`);
+                let occ = parseInt(c.maxOccupants || 1, 10);
+                let occBadge = '';
+                if (occ === 1) {
+                    occBadge = `<span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300"><i class="fa-solid fa-user mr-1"></i>1 Persona (Individual)</span>`;
+                } else if (occ === 2) {
+                    occBadge = `<span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300"><i class="fa-solid fa-user-group mr-1"></i>2 Personas (Máx.)</span>`;
+                } else {
+                    occBadge = `<span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"><i class="fa-solid fa-users mr-1"></i>${occ} Personas (Acuerdo Especial)</span>`;
+                }
+
+                let wspText = encodeURIComponent(`Hola ${tenant.name}, le enviamos el contrato de arrendamiento del Cuarto ${room.num} en ${db.settings.buildingName}. Por favor revíselo y firme en señal de conformidad. Saludos.`);
                 let wspUrl = tenant.phone ? `https://wa.me/${tenant.phone.replace(/\D/g,'')}?text=${wspText}` : '#';
 
-                let periodText = c.endDate === 'Indefinido' ? `Desde ${c.startDate} <br><span class="text-[10px] text-gray-500">(Indefinido)</span>` : `${c.startDate} al ${c.endDate}`;
+                let periodText = (!c.endDate || c.endDate === 'Indefinido')
+                    ? `Entrega: ${c.startDate} <br><span class="text-[10px] text-orange-500 font-semibold">(Indefinido)</span>`
+                    : `${c.startDate} al ${c.endDate}`;
+
+                let signInfo = (c.signDate && c.signDate !== c.startDate)
+                    ? `<div class="text-[10px] text-gray-400 mt-0.5"><i class="fa-solid fa-pen-nib mr-1"></i>Firmado: ${c.signDate}</div>`
+                    : '';
+
+                let futureEntryBadge = (c.status === 'Activo' && c.startDate && c.startDate > todayStr)
+                    ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 mt-1 ml-1 inline-block text-[10px] font-semibold">Ingresa en ${diffDaysBetweenDates(todayStr, c.startDate)}d</span>`
+                    : '';
 
                 tbody.innerHTML += `
                     <tr class="hover:bg-gray-50 dark:hover:bg-dark-800 transition-colors">
                         <td class="px-6 py-4 font-mono text-xs">#${c.id.toUpperCase()}</td>
-                        <td class="px-6 py-4 font-medium">${tenant.name}</td>
-                        <td class="px-6 py-4">Cuarto ${room.num}</td>
-                        <td class="px-6 py-4 text-xs">${periodText} <br><span class="px-2 py-0.5 rounded-full ${badge} mt-1 inline-block">${c.status}</span></td>
+                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                            ${tenant.name}
+                            ${c.extraOccupants ? `<div class="text-[11px] text-gray-400 mt-0.5 truncate max-w-[200px]" title="${c.extraOccupants}"><i class="fa-solid fa-users-line mr-1"></i>${c.extraOccupants}</div>` : ''}
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="font-semibold text-gray-800 dark:text-gray-200">Cuarto ${room.num}</div>
+                            ${occBadge}
+                        </td>
+                        <td class="px-6 py-4 text-xs">${periodText}${signInfo}<span class="px-2 py-0.5 rounded-full ${badge} mt-1 inline-block">${c.status}</span>${futureEntryBadge}</td>
                         <td class="px-6 py-4">${formatCurrency(c.guarantee)}</td>
-                        <td class="px-6 py-4 text-right space-x-2">
-                            <button onclick="generatePDF('${c.id}')" class="text-red-500 hover:text-red-700" title="Descargar PDF"><i class="fa-solid fa-file-pdf text-lg"></i></button>
+                        <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
+                            <button onclick="editContract('${c.id}')" class="text-blue-500 hover:text-blue-700" title="Editar fechas / ocupantes / cláusulas"><i class="fa-solid fa-pen-to-square text-base"></i></button>
+                            <button onclick="generatePDF('${c.id}')" class="text-red-500 hover:text-red-700" title="Descargar Contrato PDF"><i class="fa-solid fa-file-pdf text-lg"></i></button>
                             <a href="${wspUrl}" target="_blank" class="text-green-500 hover:text-green-700" title="Enviar por WhatsApp"><i class="fa-brands fa-whatsapp text-lg"></i></a>
                             ${c.status === 'Activo' ? `<button onclick="terminateContract('${c.id}')" class="text-gray-400 hover:text-gray-600" title="Finalizar Contrato"><i class="fa-solid fa-ban"></i></button>` : ''}
                         </td>
@@ -1641,18 +2013,42 @@
         }
 
         function generateContract() {
+            let editId = document.getElementById('contract-id').value;
             let tenantId = document.getElementById('contract-tenant').value;
             let roomId = document.getElementById('contract-room').value;
-            let guarantee = document.getElementById('contract-guarantee').value;
+            let guarantee = document.getElementById('contract-guarantee').value || 0;
+            let signDate = document.getElementById('contract-sign-date').value || new Date().toISOString().split('T')[0];
             let startDate = document.getElementById('contract-start').value;
+            let termType = document.getElementById('contract-term-type').value;
+            let endDate = termType === 'Indefinido' ? 'Indefinido' : document.getElementById('contract-end').value;
+            let maxOccupants = parseInt(document.getElementById('contract-occupancy').value, 10) || 1;
+            let extraOccupants = maxOccupants > 1 ? document.getElementById('contract-extra-occupants').value.trim() : '';
+            let specialClause = document.getElementById('contract-special-clause').value.trim();
 
-            if(!tenantId || !roomId || !startDate) return Swal.fire('Error', 'Complete los datos obligatorios', 'error');
+            if(!tenantId || !roomId || !startDate) return Swal.fire('Error', 'Complete inquilino, cuarto y fecha de inicio/entrega del cuarto.', 'error');
+            if(termType !== 'Indefinido' && !endDate) return Swal.fire('Error', 'Seleccione una fecha de vencimiento.', 'error');
 
-            let endDate = 'Indefinido';
+            if (editId) {
+                let c = db.contracts.find(x => x.id === editId);
+                if (c) {
+                    c.guarantee = guarantee;
+                    c.signDate = signDate;
+                    c.startDate = startDate;
+                    c.endDate = endDate;
+                    c.maxOccupants = maxOccupants;
+                    c.extraOccupants = extraOccupants;
+                    c.specialClause = specialClause;
+                }
+                saveData(); closeModal('contract-modal'); renderContracts(); renderTenants(); renderDashboard();
+                Swal.fire('Actualizado', 'Condiciones del contrato actualizadas. Ya puedes descargar el nuevo PDF.', 'success');
+                return;
+            }
 
             let contract = {
                 id: generateId(),
-                tenantId, roomId, guarantee, startDate, endDate, status: 'Activo',
+                tenantId, roomId, guarantee, signDate, startDate, endDate,
+                maxOccupants, extraOccupants, specialClause,
+                status: 'Activo',
                 createdAt: new Date().toISOString()
             };
 
@@ -1663,12 +2059,12 @@
 
             let monthStr = startDate.substring(0,7);
             db.payments.push({
-                id: generateId(), contractId: contract.id, month: monthStr, amount: db.rooms[rIdx].price,
+                id: generateId(), contractId: contract.id, month: monthStr, amount: rIdx > -1 ? db.rooms[rIdx].price : 0,
                 status: 'Pendiente', method: '', date: '', obs: 'Pago inicial generado por contrato'
             });
 
-            saveData(); closeModal('contract-modal'); renderContracts();
-            Swal.fire('Éxito', 'Contrato generado', 'success');
+            saveData(); closeModal('contract-modal'); renderContracts(); renderTenants(); renderDashboard();
+            Swal.fire('Éxito', 'Contrato legal generado y activado.', 'success');
         }
 
         function terminateContract(id) {
@@ -1682,7 +2078,7 @@
                         c.status = 'Finalizado';
                         let r = db.rooms.find(x => x.id === c.roomId);
                         if(r) r.status = 'Libre';
-                        saveData(); renderContracts();
+                        saveData(); renderContracts(); renderRooms(); renderTenants(); renderDashboard();
                         Swal.fire('Listo', 'Contrato finalizado', 'success');
                     }
                 }
@@ -1707,78 +2103,306 @@
             });
         }
 
-        async function generatePDF(contractId) {
-            Swal.fire({ title: 'Generando PDF...', text: 'Por favor espere', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        // Genera la CLÁUSULA PRIMERA exacta (unifica capacidad, visitas, pernocte y prohibición de subarriendo sin redundancias)
+        function buildOccupancyClauseText(contract) {
+            const occ = parseInt(contract.maxOccupants || 1, 10);
+            const extras = contract.extraOccupants ? ` (${contract.extraOccupants})` : '';
+            const noSubletRule = `El uso es estrictamente habitacional, personalísimo e intransferible: queda terminantemente prohibido subarrendar total o parcialmente, ceder la posesión, prestar las llaves a terceros o destinar la habitación a fines comerciales o ilícitos (Art. 1692° del Código Civil).`;
 
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            
-            let c = db.contracts.find(x => x.id === contractId);
-            let t = db.tenants.find(x => x.id === c.tenantId);
-            let r = db.rooms.find(x => x.id === c.roomId);
-
-            let imgData = null;
-            if (db.settings.logoUrl) {
-                try { imgData = await getBase64ImageFromUrl(db.settings.logoUrl); } catch(e) {}
+            if (occ === 1) {
+                return `PRIMERA.- OBJETO, USO INDIVIDUAL Y RESTRICCIÓN DE VISITAS (MÁXIMO 01 PERSONA): LA ADMINISTRACIÓN da en arrendamiento la habitación indicada exclusivamente para el uso individual de EL INQUILINO titular (una [01] sola persona). Queda terminantemente prohibido el alojamiento, ingreso permanente o pernocte (dormir) de acompañantes, familiares o visitas sin autorización previa y escrita de LA ADMINISTRACIÓN. ${noSubletRule}`;
             }
+            if (occ === 2) {
+                return `PRIMERA.- OBJETO, OCUPANTES AUTORIZADOS Y RESTRICCIÓN DE VISITAS (MÁXIMO 02 PERSONAS): LA ADMINISTRACIÓN da en arrendamiento la habitación exclusivamente para un máximo absoluto de DOS (02) personas: EL INQUILINO titular y un (01) acompañante autorizado${extras}. Bajo ninguna circunstancia se permitirá el alojamiento o pernocte de una tercera persona ni visitas permanentes. EL INQUILINO titular asume responsabilidad solidaria por la conducta y cuidado del inmueble respecto de su acompañante. ${noSubletRule}`;
+            }
+            return `PRIMERA.- OBJETO Y CAPACIDAD POR ACUERDO ESPECIAL EXCEPCIONAL (MÁXIMO ${String(occ).padStart(2, '0')} PERSONAS): Por acuerdo expreso y de carácter estrictamente excepcional previamente aprobado por LA ADMINISTRACIÓN, se autoriza que la habitación sea ocupada únicamente por un máximo de ${occ} personas debidamente identificadas: EL INQUILINO titular y los acompañantes autorizados${extras}. Esta autorización es excepcional, personal e intransferible; queda terminantemente prohibido el ingreso, reemplazo no comunicado o pernocte de personas adicionales. EL INQUILINO titular responde solidariamente por todos los ocupantes autorizados. ${noSubletRule}`;
+        }
 
-            if (imgData) doc.addImage(imgData, 'PNG', 20, 12, 20, 20);
-            let textStartX = imgData ? 45 : 20;
+        // Generador de PDF Legal Multipágina con Paginación Automática, Encabezado Formal, Fechas Separadas y Huella Digital
+        async function generatePDF(contractId) {
+            Swal.fire({ title: 'Generando Contrato PDF...', text: 'Maquetando cláusulas legales', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
-            doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.setTextColor(30, 58, 138);
-            doc.text(db.settings.buildingName, textStartX, 22);
-            
-            doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(100, 100, 100);
-            doc.text(`Administradora: ${db.settings.ownerName}  |  Contacto: ${db.settings.phone || 'No registrado'}`, textStartX, 28);
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+                
+                let c = db.contracts.find(x => x.id === contractId);
+                let t = db.tenants.find(x => x.id === c.tenantId);
+                let r = db.rooms.find(x => x.id === c.roomId);
 
-            doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.5); doc.line(20, 36, 190, 36);
+                if (!c || !t || !r) {
+                    Swal.close();
+                    return Swal.fire('Error', 'No se encontraron los datos completos del contrato.', 'error');
+                }
 
-            doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(0, 0, 0);
-            doc.text("CONTRATO DE ARRENDAMIENTO DE HABITACIÓN", 105, 47, null, null, "center");
-            
-            doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(40, 40, 40);
+                let imgData = null;
+                if (db.settings.logoUrl) {
+                    try { imgData = await getBase64ImageFromUrl(db.settings.logoUrl); } catch(e) {}
+                }
 
-            let plazoText = c.endDate === 'Indefinido' ? `Indefinido (A partir del ${c.startDate})` : `Del ${c.startDate} al ${c.endDate}`;
+                const pageWidth = 210;
+                const pageHeight = 297;
+                const marginX = 20;
+                const contentWidth = pageWidth - (marginX * 2); // 170mm
+                const bottomLimit = pageHeight - 20;
+                let cursorY = 18;
 
-            let body = `Conste el presente contrato de arrendamiento que celebran de una parte:\n\n`+
-                       `ADMINISTRADORA: ${db.settings.ownerName}, identificada con DNI N° ${db.settings.ownerDni || 'N/A'}.\n`+
-                       `INQUILINO: ${t.name}, identificado con DNI N° ${t.dni}, Cel: ${t.phone || 'N/A'}.\n\n`+
-                       `CONDICIONES DEL ALQUILER:\n`+
-                       `  • Inmueble: Habitación N° ${r.num} (Piso ${r.floor}).\n`+
-                       `  • Plazo: ${plazoText}.\n`+
-                       `  • Renta: ${formatCurrency(r.price)} mensuales (por adelantado).\n`+
-                       `  • Garantía: ${formatCurrency(c.guarantee)}.\n\n`+
-                       `CLÁUSULAS REGLAMENTARIAS:\n\n`+
-                       `${db.settings.contractText}`;
+                // Función auxiliar para verificar salto de página
+                function ensureSpace(neededHeight) {
+                    if (cursorY + neededHeight > bottomLimit) {
+                        doc.addPage();
+                        cursorY = 22;
+                        doc.setFont("helvetica", "normal");
+                        doc.setFontSize(8);
+                        doc.setTextColor(130, 130, 130);
+                        doc.text(`${db.settings.buildingName} — Contrato de Arrendamiento (Hab. N° ${r.num})`, marginX, 12);
+                        doc.setDrawColor(220, 220, 220);
+                        doc.setLineWidth(0.2);
+                        doc.line(marginX, 14, pageWidth - marginX, 14);
+                        doc.setTextColor(35, 35, 35);
+                    }
+                }
 
-            let splitText = doc.splitTextToSize(body, 170);
-            doc.text(splitText, 20, 58);
+                // Función auxiliar para escribir párrafos con salto de página automático
+                function writeParagraph(text, options = {}) {
+                    const fontSize = options.fontSize || 9.3;
+                    const lineHeight = options.lineHeight || 4.6;
+                    const style = options.style || "normal";
+                    const color = options.color || [35, 35, 35];
+                    const spacingAfter = options.spacingAfter !== undefined ? options.spacingAfter : 3.2;
 
-            let finalY = 245; 
+                    doc.setFont("helvetica", style);
+                    doc.setFontSize(fontSize);
+                    doc.setTextColor(color[0], color[1], color[2]);
 
-            doc.setDrawColor(0, 0, 0); doc.setLineWidth(0.3);
-            
-            doc.line(30, finalY, 80, finalY);
-            doc.setFont("helvetica", "bold"); doc.setFontSize(9);
-            doc.text("Firma ADMINISTRADOR(A)", 55, finalY + 5, null, null, "center");
-            doc.setFont("helvetica", "normal");
-            doc.text(db.settings.ownerName, 55, finalY + 10, null, null, "center");
-            
-            doc.line(130, finalY, 180, finalY);
-            doc.setFont("helvetica", "bold");
-            doc.text("Firma INQUILINO", 155, finalY + 5, null, null, "center");
-            doc.setFont("helvetica", "normal");
-            doc.text(t.name, 155, finalY + 10, null, null, "center");
+                    const lines = doc.splitTextToSize(text, contentWidth);
+                    lines.forEach(line => {
+                        ensureSpace(lineHeight + 1);
+                        doc.text(line, marginX, cursorY);
+                        cursorY += lineHeight;
+                    });
+                    cursorY += spacingAfter;
+                }
 
-            doc.setFont("helvetica", "italic");
-            doc.setFontSize(10);
-            doc.text(`Firmado en señal de conformidad el ${new Date().toLocaleDateString('es-ES')}.`, 105, finalY + 25, null, null, "center");
+                // --- ENCABEZADO MEMBRETE PÁGINA 1 ---
+                if (imgData) doc.addImage(imgData, 'PNG', marginX, 11, 19, 19);
+                let textStartX = imgData ? marginX + 23 : marginX;
 
-            doc.setFontSize(8); doc.setTextColor(150, 150, 150);
-            doc.text(`Generado por el Sistema Edificio Chang`, 105, 285, null, null, "center");
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(17);
+                doc.setTextColor(30, 58, 138);
+                doc.text(db.settings.buildingName.toUpperCase(), textStartX, 19);
+                
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8.5);
+                doc.setTextColor(90, 90, 90);
+                const addressLine = db.settings.address ? `Dirección: ${db.settings.address}  |  ` : '';
+                doc.text(`${addressLine}Administración: ${db.settings.ownerName}`, textStartX, 24.5);
+                doc.text(`Contacto: ${db.settings.phone || 'No registrado'}  |  Propietario: ${db.settings.realOwnerName || 'Titular del Inmueble'}`, textStartX, 29);
 
-            Swal.close();
-            doc.save(`Contrato_${t.name.replace(/\s+/g, '_')}_C${r.num}.pdf`);
+                doc.setDrawColor(30, 58, 138);
+                doc.setLineWidth(0.6);
+                doc.line(marginX, 33.5, pageWidth - marginX, 33.5);
+
+                cursorY = 42;
+
+                // --- TÍTULO DEL CONTRATO ---
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(12.5);
+                doc.setTextColor(0, 0, 0);
+                doc.text("CONTRATO PRIVADO DE ARRENDAMIENTO DE HABITACIÓN", pageWidth / 2, cursorY, { align: "center" });
+                cursorY += 5;
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8.5);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`N° Registro: #${c.id.toUpperCase()} — Con Cláusula Resolutoria Expresa y Allanamiento a Futuro`, pageWidth / 2, cursorY, { align: "center" });
+                cursorY += 8;
+
+                // --- INTRODUCCIÓN Y PARTES ---
+                writeParagraph(
+                    `Conste por el presente documento privado, el Contrato de Arrendamiento de Habitación que celebran de una parte LA ADMINISTRACIÓN de "${db.settings.buildingName}", representada por ${db.settings.ownerName}, identificada con DNI N° ${db.settings.ownerDni || 'N/A'}, en representación del propietario ${db.settings.realOwnerName || 'del inmueble'}; y de la otra parte ${t.name.toUpperCase()}, identificado(a) con DNI N° ${t.dni}, con teléfono/WhatsApp N° ${t.phone || 'N/A'}, a quien en adelante se le denominará EL INQUILINO; bajo las siguientes condiciones y cláusulas de cumplimiento obligatorio:`,
+                    { spacingAfter: 4 }
+                );
+
+                // --- CUADRO RESUMEN DE CONDICIONES PACTADAS ---
+                const occ = parseInt(c.maxOccupants || 1, 10);
+                const occLabel = occ === 1
+                    ? '01 persona (Uso Individual Estándar)'
+                    : occ === 2
+                        ? '02 personas (Máximo General Autorizado)'
+                        : `${String(occ).padStart(2,'0')} personas (Acuerdo Especial Excepcional)`;
+
+                const effectiveSignDate = c.signDate || (c.createdAt ? c.createdAt.split('T')[0] : c.startDate);
+                const signDateText = formatDateLongES(effectiveSignDate);
+                const startDateText = formatDateLongES(c.startDate);
+                const isAdvanceContract = diffDaysBetweenDates(effectiveSignDate, c.startDate) > 0;
+
+                const isFixed = c.endDate && c.endDate !== 'Indefinido';
+                const endDateText = isFixed ? formatDateLongES(c.endDate) : 'Indefinido';
+                const plazoText = isFixed
+                    ? `Plazo Determinado: Del ${startDateText} al ${endDateText} (Sin renovación automática)`
+                    : `Indefinido a partir del ${startDateText}`;
+
+                const summaryItems = [
+                    `• INMUEBLE ARRENDADO: Habitación N° ${r.num} (Piso ${r.floor}) — ${db.settings.buildingName}${db.settings.address ? ', ' + db.settings.address : ''}.`,
+                    `• FECHA DE FIRMA (SUSCRIPCIÓN): ${signDateText}.`,
+                    `• INICIO Y ENTREGA DE LLAVES: ${startDateText}${isAdvanceContract ? ' (Entrega programada — inicio del cómputo de renta)' : ''}.`,
+                    `• PLAZO DE VIGENCIA: ${plazoText}.`,
+                    `• RENTA MENSUAL: ${formatCurrency(r.price)} mensuales (pago estrictamente adelantado desde la entrega).`,
+                    `• GARANTÍA: ${formatCurrency(c.guarantee)} (exclusiva para conservación y daños).`,
+                    `• OCUPANTES AUTORIZADOS: ${occLabel}.${c.extraOccupants ? ' Acompañantes: ' + c.extraOccupants + '.' : ''}`
+                ];
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8.8);
+                let boxLinesCount = 0;
+                const wrappedSummary = summaryItems.map(item => {
+                    const ls = doc.splitTextToSize(item, contentWidth - 8);
+                    boxLinesCount += ls.length;
+                    return ls;
+                });
+                const boxHeight = (boxLinesCount * 4.5) + 8;
+                ensureSpace(boxHeight + 4);
+
+                doc.setFillColor(246, 248, 252);
+                doc.setDrawColor(203, 213, 225);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(marginX, cursorY - 2, contentWidth, boxHeight, 2, 2, 'FD');
+
+                cursorY += 3;
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.5);
+                doc.setTextColor(30, 58, 138);
+                doc.text("RESUMEN DE CONDICIONES PACTADAS", marginX + 4, cursorY);
+                cursorY += 4.5;
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8.8);
+                doc.setTextColor(30, 30, 30);
+                wrappedSummary.forEach(ls => {
+                    ls.forEach(line => {
+                        doc.text(line, marginX + 4, cursorY);
+                        cursorY += 4.5;
+                    });
+                });
+                cursorY += 5;
+
+                // --- CLÁUSULA PRIMERA (DINÁMICA: OCUPANTES, VISITAS Y NO SUBARRIENDO) ---
+                writeParagraph(buildOccupancyClauseText(c), { fontSize: 9.2, lineHeight: 4.5, spacingAfter: 3.2 });
+
+                // --- CLÁUSULA SEGUNDA (DINÁMICA: PLAZO DETERMINADO, ENTREGA PROGRAMADA Y NO RENOVACIÓN) ---
+                const advanceNote = isAdvanceContract
+                    ? ` Las partes dejan expresa constancia de que, si bien el presente contrato se suscribe de manera anticipada el ${signDateText} para asegurar la reserva de la habitación, la posesión física, entrega de llaves y el cómputo efectivo del plazo y de la renta mensual rigen estrictamente a partir del ${startDateText}.`
+                    : '';
+
+                const plazoClause = isFixed
+                    ? `SEGUNDA.- PLAZO DETERMINADO, ENTREGA Y RENUNCIA A PRÓRROGA AUTOMÁTICA: El presente arrendamiento rige por un plazo fijo y determinado que inicia con la entrega efectiva de la habitación el ${startDateText} y vence indefectiblemente el ${endDateText}.${advanceNote} Vencida dicha fecha, el contrato concluye de pleno derecho sin necesidad de aviso previo ni renovación tácita (Art. 1700° del Código Civil), obligándose EL INQUILINO a desocupar la habitación y devolver las llaves ese mismo día, salvo renovación expresa suscrita por escrito.`
+                    : `SEGUNDA.- PLAZO, ENTREGA Y TERMINACIÓN: El presente contrato inicia con la entrega efectiva de la habitación el ${startDateText}.${advanceNote} Cualquiera de las partes podrá darlo por concluido mediante aviso escrito con quince (15) días de anticipación, sin perjuicio de la resolución inmediata por cualquiera de las causales pactadas en la Cláusula Sexta.`;
+
+                writeParagraph(plazoClause, { fontSize: 9.2, lineHeight: 4.5, spacingAfter: 3.2 });
+
+                // --- CLÁUSULAS TERCERA A SÉPTIMA (Desde Configuración, auto-depuradas de textos antiguos) ---
+                const clausesText = upgradeLegacyContractText(db.settings.contractText).trim();
+                const paragraphs = clausesText.split(/\n\s*\n/);
+                paragraphs.forEach(p => {
+                    const cleanP = p.replace(/\n/g, ' ').trim();
+                    if (cleanP) {
+                        writeParagraph(cleanP, { fontSize: 9.2, lineHeight: 4.5, spacingAfter: 3.2 });
+                    }
+                });
+
+                // --- CLÁUSULA OCTAVA (ACUERDO ESPECIAL ADICIONAL, SOLO SI SE LLENÓ) ---
+                if (c.specialClause && c.specialClause.trim().length > 0) {
+                    writeParagraph(`OCTAVA.- ACUERDO ESPECIAL PACTADO CON LA ADMINISTRACIÓN: ${c.specialClause.trim()}`, {
+                        fontSize: 9.2,
+                        lineHeight: 4.5,
+                        style: "bold",
+                        color: [30, 58, 138],
+                        spacingAfter: 4
+                    });
+                }
+
+                // --- CIERRE Y BLOQUE DE FIRMAS CON HUELLA DIGITAL ---
+                ensureSpace(62);
+                cursorY += 3;
+
+                writeParagraph(`En señal de total conformidad con cada una de las cláusulas precedentes, ambas partes suscriben el presente documento el ${signDateText}.`, {
+                    fontSize: 9.2,
+                    style: "italic",
+                    spacingAfter: 24
+                });
+
+                const sigY = cursorY;
+
+                // Columna Izquierda: LA ADMINISTRACIÓN + Huella
+                doc.setDrawColor(40, 40, 40);
+                doc.setLineWidth(0.35);
+                doc.line(22, sigY, 76, sigY);
+                doc.rect(80, sigY - 22, 18, 24);
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.5);
+                doc.setTextColor(0, 0, 0);
+                doc.text("LA ADMINISTRACIÓN", 49, sigY + 4.5, { align: "center" });
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8);
+                doc.setTextColor(50, 50, 50);
+                const adminNameLines = doc.splitTextToSize((db.settings.ownerName || '').toUpperCase(), 54);
+                let adminTextY = sigY + 9;
+                adminNameLines.forEach(l => {
+                    doc.text(l, 49, adminTextY, { align: "center" });
+                    adminTextY += 3.8;
+                });
+                doc.text(`DNI: ${db.settings.ownerDni || 'N/A'}`, 49, adminTextY, { align: "center" });
+                doc.setFontSize(6.5);
+                doc.setTextColor(120, 120, 120);
+                doc.text("Huella Digital", 89, sigY + 5.5, { align: "center" });
+
+                // Columna Derecha: EL INQUILINO(A) + Huella
+                doc.setDrawColor(40, 40, 40);
+                doc.setLineWidth(0.35);
+                doc.line(112, sigY, 166, sigY);
+                doc.rect(170, sigY - 22, 18, 24);
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.5);
+                doc.setTextColor(0, 0, 0);
+                doc.text("EL INQUILINO(A)", 139, sigY + 4.5, { align: "center" });
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8);
+                doc.setTextColor(50, 50, 50);
+                const tenantNameLines = doc.splitTextToSize((t.name || '').toUpperCase(), 54);
+                let tenantTextY = sigY + 9;
+                tenantNameLines.forEach(l => {
+                    doc.text(l, 139, tenantTextY, { align: "center" });
+                    tenantTextY += 3.8;
+                });
+                doc.text(`DNI: ${t.dni || 'N/A'}`, 139, tenantTextY, { align: "center" });
+                doc.setFontSize(6.5);
+                doc.setTextColor(120, 120, 120);
+                doc.text("Huella Digital", 179, sigY + 5.5, { align: "center" });
+
+                // --- PIE DE PÁGINA CON NUMERACIÓN EN TODAS LAS PÁGINAS ---
+                const totalPages = doc.internal.getNumberOfPages();
+                for (let p = 1; p <= totalPages; p++) {
+                    doc.setPage(p);
+                    doc.setDrawColor(220, 220, 220);
+                    doc.setLineWidth(0.2);
+                    doc.line(marginX, pageHeight - 15, pageWidth - marginX, pageHeight - 15);
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(7.5);
+                    doc.setTextColor(135, 135, 135);
+                    doc.text(`${db.settings.buildingName} — Contrato #${c.id.toUpperCase()}`, marginX, pageHeight - 10);
+                    doc.text(`Página ${p} de ${totalPages}`, pageWidth - marginX, pageHeight - 10, { align: "right" });
+                }
+
+                Swal.close();
+                doc.save(`Contrato_${t.name.replace(/\s+/g, '_')}_C${r.num}.pdf`);
+            } catch (err) {
+                console.error("Error generando PDF:", err);
+                Swal.close();
+                Swal.fire('Error', 'No se pudo generar el PDF del contrato.', 'error');
+            }
         }
 
         // --- 8. MÓDULO PAGOS ---
@@ -1802,7 +2426,6 @@
                 let t = db.tenants.find(x => x.id === c.tenantId);
                 let r = db.rooms.find(x => x.id === c.roomId);
                 
-                // Muestra color Gris para los que fueron "Borrados/Anulados"
                 let badge = p.status === 'Pagado' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' : 
                             p.status === 'Anulado' ? 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300' : 
                             'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400';
@@ -1817,7 +2440,7 @@
 
                 let wspReminderUrl = '#';
                 if(t && t.phone && p.status === 'Pendiente') {
-                    let msg = `Hola ${t.name}, le saludamos de la administración del ${db.settings.buildingName}. Le recordamos amablemente que el pago de su alquiler (Hab. ${r.num}) correspondiente al mes de ${p.month} se encuentra próximo o pendiente por el monto de ${formatCurrency(p.amount)}. Agradecemos su pronta atención. ¡Saludos!`;
+                    let msg = `Hola ${t.name}, le saludamos de la administración del ${db.settings.buildingName}. Le recordamos amablemente que el pago de su alquiler (Hab. ${r ? r.num : '?'}) correspondiente al mes de ${p.month} se encuentra próximo o pendiente por el monto de ${formatCurrency(p.amount)}. Agradecemos su pronta atención. ¡Saludos!`;
                     wspReminderUrl = `https://wa.me/${t.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
                 }
 
@@ -1828,7 +2451,7 @@
                         <td class="px-6 py-4 font-mono text-sm">${p.month} ${obsHtml}</td>
                         <td class="px-6 py-4 font-bold text-gray-900 dark:text-white">${formatCurrency(p.amount)}</td>
                         <td class="px-6 py-4"><span class="px-2.5 py-1 text-xs rounded-full font-medium ${badge}">${p.status}</span></td>
-                        <td class="px-6 py-4 text-right">
+                        <td class="px-6 py-4 text-right whitespace-nowrap">
                             ${p.status === 'Pendiente' ? 
                                 `<a href="${wspReminderUrl}" target="_blank" class="text-orange-500 hover:text-orange-600 mr-3" title="Enviar Recordatorio Wsp"><i class="fa-brands fa-whatsapp text-lg"></i></a>
                                  <button onclick="markAsPaid('${p.id}')" class="text-green-600 hover:text-green-800 mr-2" title="Marcar Pagado"><i class="fa-solid fa-check-circle"></i></button>` : 
@@ -1846,7 +2469,7 @@
             let option = select.options[select.selectedIndex];
             if(option && option.value) {
                 document.getElementById('pay-amount').value = option.getAttribute('data-amount');
-                document.getElementById('pay-days').value = 30; // Reset a 30 dias
+                document.getElementById('pay-days').value = 30;
                 let now = new Date();
                 document.getElementById('pay-month').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
             }
@@ -1901,7 +2524,7 @@
                 p.method = 'Efectivo'; 
                 saveData(); 
                 renderPayments();
-                renderDashboard(); // Esto es clave para que la alerta del inicio se borre al instante
+                renderDashboard();
                 Swal.fire('Actualizado', 'Pago completado', 'success');
             }
         }
@@ -1912,7 +2535,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     db.payments = db.payments.filter(x => x.id !== id);
-                    saveData(); renderPayments();
+                    saveData(); renderPayments(); renderDashboard();
                 }
             });
         }
@@ -1930,7 +2553,7 @@
             let selectedMonthStr = filterInput.value; 
             
             let [sYear, sMonth] = selectedMonthStr.split('-');
-            let dateObj = new Date(sYear, parseInt(sMonth)-1, 1);
+            let dateObj = new Date(sYear, parseInt(sMonth, 10) - 1, 1);
             let displayMonthName = dateObj.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
             document.getElementById('liq-selected-month-text').textContent = displayMonthName;
             document.getElementById('liq-table-month-text').textContent = displayMonthName;
@@ -1940,7 +2563,7 @@
                 .reduce((sum, p) => sum + parseFloat(p.amount), 0);
 
             let totalTransferred = db.ownerPayments
-                .filter(p => p.date.startsWith(selectedMonthStr))
+                .filter(p => p.date && p.date.startsWith(selectedMonthStr))
                 .reduce((sum, p) => sum + parseFloat(p.amount), 0);
 
             let balance = totalCollected - totalTransferred;
@@ -1962,7 +2585,7 @@
                 let monthName = d.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
                 
                 let mCollected = db.payments.filter(p => p.month === mStr && p.status === 'Pagado').reduce((s, p) => s + parseFloat(p.amount), 0);
-                let mTransferred = db.ownerPayments.filter(p => p.date.startsWith(mStr)).reduce((s, p) => s + parseFloat(p.amount), 0);
+                let mTransferred = db.ownerPayments.filter(p => p.date && p.date.startsWith(mStr)).reduce((s, p) => s + parseFloat(p.amount), 0);
                 let mColor = mTransferred >= mCollected && mCollected > 0 ? 'text-green-600 dark:text-green-400' : 'text-orange-500 dark:text-orange-400';
                 
                 historyContainer.innerHTML += `
@@ -1984,7 +2607,7 @@
 
             tbody.innerHTML = '';
             let sortedOwnerPayments = db.ownerPayments
-                .filter(p => p.date.startsWith(selectedMonthStr))
+                .filter(p => p.date && p.date.startsWith(selectedMonthStr))
                 .sort((a,b) => new Date(b.date) - new Date(a.date));
 
             if (sortedOwnerPayments.length === 0) {
@@ -2002,7 +2625,7 @@
                             <td class="px-6 py-4">${p.period}</td>
                             <td class="px-6 py-4 font-bold text-gray-900 dark:text-white">${formatCurrency(p.amount)}</td>
                             <td class="px-6 py-4 text-xs"><span class="block text-gray-800 dark:text-gray-200">${p.method}</span><span class="text-gray-400">Ref: ${p.ref || 'N/A'}</span></td>
-                            <td class="px-6 py-4 text-right">
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
                                 <a href="${wspUrl}" target="_blank" class="text-green-500 hover:text-green-700 mr-3" title="Enviar Voucher por WhatsApp"><i class="fa-brands fa-whatsapp text-lg"></i></a>
                                 <button onclick="deleteOwnerPayment('${p.id}')" class="text-red-500 hover:text-red-700" title="Eliminar Registro"><i class="fa-solid fa-trash"></i></button>
                             </td>
@@ -2043,6 +2666,7 @@
         // --- 10. CONFIGURACIÓN Y BACKUP ---
         function loadSettingsForm() {
             document.getElementById('set-building').value = db.settings.buildingName || '';
+            document.getElementById('set-address').value = db.settings.address || 'Jr. Dos de Mayo 477, Huánuco';
             document.getElementById('set-logo').value = db.settings.logoUrl || '';
             document.getElementById('set-owner').value = db.settings.ownerName || '';
             document.getElementById('set-owner-dni').value = db.settings.ownerDni || '';
@@ -2050,13 +2674,30 @@
             document.getElementById('set-owner-phone').value = db.settings.ownerPhone || '';
             document.getElementById('set-currency').value = db.settings.currency || 'S/';
             document.getElementById('set-phone').value = db.settings.phone || '';
-            document.getElementById('set-contract-text').value = db.settings.contractText || '';
+            document.getElementById('set-contract-text').value = db.settings.contractText || RECOMMENDED_CONTRACT_TEXT;
             document.getElementById('set-google-url').value = FIXED_GOOGLE_URL;
+        }
+
+        function restoreRecommendedContractText() {
+            Swal.fire({
+                title: '¿Cargar Modelo Legal Depurado?',
+                text: 'Se reemplazará el texto de las cláusulas base con el modelo reforzado (Art. 1430° C.C., Ley N° 30201 y Ley N° 30933). Luego haz clic en "Guardar Configuración".',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, cargar modelo',
+                cancelButtonText: 'Cancelar'
+            }).then((res) => {
+                if (res.isConfirmed) {
+                    document.getElementById('set-contract-text').value = RECOMMENDED_CONTRACT_TEXT;
+                    Swal.fire('Cargado', 'Modelo legal cargado en el recuadro. No olvides presionar "Guardar Configuración".', 'success');
+                }
+            });
         }
 
         function saveSettings() {
             db.settings = {
                 buildingName: document.getElementById('set-building').value,
+                address: document.getElementById('set-address').value,
                 logoUrl: document.getElementById('set-logo').value,
                 ownerName: document.getElementById('set-owner').value,
                 ownerDni: document.getElementById('set-owner-dni').value,
